@@ -1,0 +1,14 @@
+node_modules
+dist
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+*.key
+*.pem
+*.dump
+*.sql.gz
+*.p12
+*.ppk
+site.zip
