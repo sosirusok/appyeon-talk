@@ -253,7 +253,7 @@ function snap(s: Snap) {
   });
   if (want && rooms[want]) openRoom(want);
   want = null;
-  if (offer) {
+  if (offer && s.vapid) {
     offer = false;
     void confirm({ title: '알림을 켤까요?', body: '화면을 꺼 둬도 1:1 메시지가 오면 휴대폰으로 알려 드려요.', yes: '켜기', no: '나중에' }).then((ok) => ok && alertsOn()).catch(oops);
   }

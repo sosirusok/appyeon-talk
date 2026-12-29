@@ -4,9 +4,10 @@ import { save } from './util';
 const ua = navigator.userAgent;
 export const standalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 
-export const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+export const canPush = () => import.meta.env.VITE_CLOUD !== '1' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 /** iOS 16.4 이상 Safari의 홈 화면 추가 안내 조건 */
 export const needsHome = () => {
+  if (import.meta.env.VITE_CLOUD === '1') return false;
   const [, big = 0, small = 0] = (/iPhone OS (\d+)_(\d+)/.exec(ua) ?? []).map(Number);
   return (big > 16 || (big === 16 && small >= 4)) && / Safari\//.test(ua) && !/KAKAOTALK|NAVER|Line\//i.test(ua) && !standalone();
 };

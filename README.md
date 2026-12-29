@@ -4,6 +4,14 @@
 
 ![전체 채팅, 미니게임, 테이블 목록](docs/guest.png)
 
+## Cloudflare 배포
+
+1. https://deploy.workers.cloudflare.com/?url=https://github.com/sosirusok/appyeon-talk 에서 GitHub 계정을 연결하고 새 저장소 이름을 지정한다.
+2. `ADMIN_PASSWORD`에 12자 이상 64자 이내의 직원 비밀번호를 입력하고 Deploy를 누른다. 입력칸이 없으면 배포 후 Workers & Pages → 해당 Worker → Settings → Variables and Secrets에서 같은 이름으로 Secret을 추가해 다시 배포한다. 비밀번호는 저장소에 올리지 않는다.
+3. 발급된 workers.dev 주소의 `/api/health`에서 `"ok":true`를 확인한다. `/admin`에서 직원 이름과 비밀번호로 로그인하고 QR 코드를 발급한다.
+
+Cloudflare 버전은 하나의 매장을 Durable Object 하나로 관리한다. 별도 서버, 데이터베이스 계정, 도메인은 필요 없다. 매장별 데이터는 독립적이며 다른 배포에서 쓰던 QR은 새로 발급한다. 실시간 알림은 화면이 열려 있을 때 동작한다. 무료 한도를 소진하면 다음 초기화 시점까지 서비스가 중단될 수 있다. 사용량은 Cloudflare 대시보드에서 확인한다.
+
 ## 입장과 대화
 
 - **입장** — QR 코드에 연결된 테이블 번호를 확인한 뒤 닉네임과 성별을 입력한다. 사진은 선택 사항이다. 입장 코드 사용 매장에서는 당일 네 자리 코드가 필요하다.
@@ -80,7 +88,7 @@
 
 ![테이블별 QR과 인쇄 설정](docs/qr.png)
 
-## 운영 환경
+## 별도 Ubuntu 서버에 설치하는 경우
 
 Ubuntu 24.04 LTS · Node.js 24 · PostgreSQL · Caddy
 
@@ -127,7 +135,7 @@ sudo bash deploy/install.sh example.duckdns.org
 
 백업은 `/home/ubuntu/appyeon-backup.dump`에 저장된다. 다음 백업 전에 서버 밖의 암호화된 저장 공간으로 내려받아 날짜별로 보관한다. 개인 키, 비밀번호, 운영 설정과 백업은 저장소에 올리지 않는다.
 
-## 기록 보관
+## Ubuntu 버전 기록 보관
 
 | 항목 | 보관 기간 |
 | --- | --- |

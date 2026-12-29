@@ -12,3 +12,7 @@ dist
 *.p12
 *.ppk
 site.zip
+
+.dev.vars*
+!.dev.vars.example
+.wrangler/

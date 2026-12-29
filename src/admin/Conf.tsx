@@ -367,10 +367,10 @@ function Password({ close }: { close: () => void }) {
           </label>
           <label>
             새 비밀번호
-            <input type="password" value={pw} autoComplete="new-password" minLength={6} onChange={(e) => setPw(e.target.value)} />
-            <small>6자 이상</small>
+            <input type="password" value={pw} autoComplete="new-password" minLength={12} onChange={(e) => setPw(e.target.value)} />
+            <small>12자 이상</small>
           </label>
-          <Btn big tone="ink" type="submit" busy={busy} disabled={!old || pw.length < 6}>
+          <Btn big tone="ink" type="submit" busy={busy} disabled={!old || pw.length < 12}>
             바꾸기
           </Btn>
         </form>
