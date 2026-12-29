@@ -1,0 +1,43 @@
+{
+  "name": "appyeon-talk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "압편 테이블톡 — QR로 입장하는 매장 전용 실시간 테이블 채팅",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env --import tsx server/dev.ts",
+    "build": "vite build",
+    "preview": "node --env-file-if-exists=.env --import tsx server/dev.ts --preview",
+    "typecheck": "tsc -p . && tsc -p src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@vercel/functions": "^4.0.8",
+    "lucide-react": "^1.96.0",
+    "postgres": "^4.4.0",
+    "pretendard": "^1.3.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fflate": "^0.8.4",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "uqr": "^0.1.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wanted-sans": "^1.0.3"
+  }
+}

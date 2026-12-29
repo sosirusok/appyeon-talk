@@ -1,0 +1,670 @@
+/* 입력과 게임을 가리지 않는 매장 공지 */
+.popup.gm-notice {
+  z-index: 35;
+  left: 12px;
+  right: 12px;
+  padding: 0;
+  gap: 0;
+  align-items: flex-start;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface2);
+  box-shadow:
+    0 15px 42px #0008,
+    inset 0 0 0 1px #ffffff14;
+  animation: gm-in 0.24s ease-out;
+}
+.gm-notice-detail {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 0 16px 14px;
+  text-align: left;
+}
+.gm-notice-detail strong {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+.gm-notice-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font-weight: 550;
+  font-size: 16px;
+  line-height: 1.42;
+  overflow: hidden;
+  white-space: pre-line;
+}
+.gm-notice-x {
+  width: 46px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+}
+.gm-notice > i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  opacity: 0.65;
+  transition: transform 0.5s linear;
+}
+@media (max-height: 440px) {
+  .gm-notice-text {
+    -webkit-line-clamp: 2;
+    font-size: 14px;
+  }
+  .gm-notice-detail {
+    padding-block: 10px;
+  }
+}
+
+/* 미니게임 · 채팅에 남는 초대 */
+.gm-banner,
+.gm-link,
+.gm-link strong,
+.gm-banner > button:last-child,
+.gm-audience,
+.gm-tag,
+.gm-info,
+.gm-info > span,
+.gm-prize,
+.gm-ready strong,
+.gm-reward,
+.gm-success,
+.gm-meter,
+.gm-votes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gm-banner {
+  margin: 6px 14px;
+  flex: none;
+  background: var(--surface, #1c1c24);
+  border-radius: 14px;
+  gap: 0;
+  animation: gm-in 0.22s ease-out;
+}
+.gm-link {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  color: var(--ink);
+  gap: 9px;
+  min-height: 50px;
+  padding: 6px 4px 6px 10px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.gm-link > span {
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gm-link strong {
+  color: var(--mint, #59e4be);
+  font-size: 13px;
+  gap: 1px;
+}
+.gm-banner > button:last-child {
+  width: 40px;
+  height: 44px;
+  color: var(--mute);
+  justify-content: center;
+}
+.gm-picker,
+.gm-dialog {
+  --gm-tint: rgb(178 154 255 / 0.095);
+  --gm-live: rgb(89 228 190 / 0.09);
+  --gm-tile: var(--surface2, #262630);
+  color: var(--ink);
+}
+.gm-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  padding-top: 4px;
+}
+.gm-feed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.gm-feed .gm-link {
+  background: var(--gm-tile);
+  border-radius: 14px;
+  padding-right: 10px;
+}
+.gm-audience {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--mute);
+}
+.gm-cards,
+.gm-choices {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gm-cards > button,
+.gm-choices > button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  font-weight: 700;
+  border-radius: 18px;
+  font-size: 16px;
+  background: var(--gm-tile);
+  padding: 10px 4px 13px;
+  gap: 3px;
+  transition:
+    transform 0.13s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.gm-cards > button[aria-pressed='true'] {
+  background: var(--gm-tint);
+  box-shadow: inset 0 0 0 1.5px var(--accent, #b29aff);
+}
+.gm-cards > button i {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--accent, #b29aff);
+  color: #17151f;
+  display: grid;
+  place-items: center;
+}
+.gm-cards .game-art {
+  width: clamp(48px, 8.5dvh, 72px);
+  height: auto;
+  transition: transform 0.25s ease;
+}
+.gm-cards > button[aria-pressed='true'] .game-art {
+  transform: translateY(-2px) scale(1.09);
+}
+.gm-picker p,
+.gm-content p {
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 500;
+}
+.gm-picker p {
+  display: grid;
+  align-items: center;
+  min-height: 3em;
+}
+.gm-picker .btn {
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 10px 10px 6px var(--surface, #1c1c24);
+}
+
+/* 공지와 게임은 같은 창에서 상태만 교체한다. */
+.veil.mid.gm-veil {
+  padding: calc(12px + var(--roof)) clamp(12px, 4vw, 24px) calc(12px + var(--bottom));
+  background: rgb(3 3 9 / 0.72);
+}
+.veil.mid.gm-veil.gm-top {
+  align-items: flex-start;
+  padding-top: calc(clamp(14px, 7dvh, 66px) + var(--roof));
+}
+.gm-dialog {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  max-height: 100%;
+  display: flex;
+  background: var(--surface, #1c1c24);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 22px 70px #0006;
+  border-radius: 28px;
+  overflow: hidden;
+  text-align: center;
+  animation: gm-in 0.27s cubic-bezier(0.2, 0.88, 0.28, 1);
+}
+.gm-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 22px clamp(16px, 5.5vw, 26px) 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 10px;
+  animation: fade 0.18s ease-out;
+}
+.gm-content > * {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.gm-dialog .gm-x {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  right: 9px;
+  width: 44px;
+  height: 44px;
+  color: var(--mute);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.gm-tag {
+  justify-content: center;
+  max-width: calc(100% - 56px);
+  min-height: 24px;
+  color: var(--accent, #b29aff);
+  font-size: 14px;
+  font-weight: 700;
+}
+.gm-tag:has(i),
+.gm-content .gm-success,
+.gm-ready strong {
+  color: var(--mint, #59e4be);
+}
+.gm-tag i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.gm-content h2 {
+  font-size: clamp(25px, 7.1vw, 30px);
+  letter-spacing: -0.045em;
+  font-weight: 780;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.gm-content h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.gm-content h2.gm-message {
+  font-size: clamp(18px, 5vw, 22px);
+  line-height: 1.48;
+  white-space: pre-wrap;
+}
+.gm-content .gm-error {
+  color: #ff727f;
+}
+.gm-content > .btn.big {
+  margin-top: 10px;
+}
+.gm-hero {
+  width: 182px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.gm-hero .game-art {
+  width: clamp(88px, 16dvh, 130px);
+  height: auto;
+  animation: gm-art 0.42s cubic-bezier(0.18, 0.74, 0.28, 1.14);
+}
+.gm-hero i {
+  position: absolute;
+  width: 14px;
+  aspect-ratio: 1;
+  background: var(--accent, #b29aff);
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+  top: 15%;
+  left: 9%;
+}
+.gm-hero i:nth-child(2) {
+  width: 8px;
+  left: 87%;
+  top: 25%;
+  background: #f6ca6e;
+}
+.gm-hero i:nth-child(3) {
+  width: 9px;
+  top: 74%;
+  left: 6%;
+  background: #59e4be;
+}
+.gm-hero i:nth-child(4) {
+  width: 19px;
+  top: 65%;
+  left: 84%;
+}
+.gm-info {
+  justify-content: space-between;
+  width: 100%;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 25px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+}
+.gm-faces {
+  display: flex;
+  padding-left: 5px;
+}
+.gm-faces:empty {
+  display: none;
+}
+.gm-faces .av {
+  margin-left: -5px;
+}
+.gm-faces .av > i {
+  outline: 2px solid var(--surface, #1c1c24);
+}
+.gm-prize {
+  gap: 9px;
+  width: 100%;
+  justify-content: center;
+  border-radius: 15px;
+  padding: 13px;
+  margin-top: 8px;
+  background: var(--gm-tint);
+  color: var(--accent, #b29aff);
+  font-weight: 600;
+}
+.gm-prize svg,
+.gm-prize span,
+.gm-reward svg {
+  flex: none;
+}
+.gm-prize strong {
+  color: var(--ink);
+  text-align: left;
+}
+.gm-ready {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: var(--gm-live);
+  color: var(--mute);
+  font-size: 14px;
+  border-radius: 16px;
+}
+.gm-ready strong {
+  justify-content: center;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.gm-alt {
+  min-height: 44px;
+  color: var(--mute);
+  font-size: 15px;
+  width: 100%;
+  margin: -3px 0 -11px;
+  font-weight: 600;
+}
+
+/* 입력 영역은 시작 신호가 바뀌어도 같은 자리에 유지한다. */
+.gm-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(90%, 246px, 34dvh);
+  aspect-ratio: 1;
+  margin: 14px 0;
+  border-radius: 50%;
+  background: var(--accent, #b29aff);
+  color: #181521;
+  box-shadow:
+    inset 0 -6px rgb(7 5 12 / 0.14),
+    0 0 0 7px var(--gm-tint);
+  transition: transform 0.08s ease-out;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.gm-pad.gm-quick {
+  background: var(--mint, #59e4be);
+  box-shadow:
+    inset 0 -6px #0002,
+    0 0 0 7px var(--gm-live);
+}
+.gm-pad:disabled {
+  background: var(--gm-tile);
+  color: var(--ink);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.035);
+}
+.gm-pad .game-art {
+  width: 39%;
+  height: auto;
+}
+.gm-pad strong,
+.gm-choices b,
+.gm-count {
+  font-family: var(--display, inherit);
+  font-size: clamp(28px, 5dvh, 40px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+.gm-count {
+  font-size: 42px;
+  color: var(--accent, #b29aff);
+  animation: gm-art 0.3s ease-out;
+}
+.gm-choices ~ .gm-meter {
+  min-height: 52px;
+}
+.gm-pad span {
+  font-weight: 650;
+}
+.gm-choices {
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+  width: 100%;
+  margin: 15px 0 5px;
+}
+.gm-choices button {
+  min-height: 128px;
+  font-size: 18px;
+  gap: 8px;
+  background: var(--gm-tint);
+  box-shadow: inset 0 0 0 1px rgb(178 154 255 / 0.4);
+}
+.gm-choices button > b {
+  color: var(--accent, #b29aff);
+}
+.gm-choices button:nth-child(2) > b {
+  color: var(--mint, #59e4be);
+}
+.gm-choices .game-art {
+  max-width: 96%;
+  height: auto;
+}
+.gm-choices button:disabled {
+  opacity: 0.5;
+  background: var(--gm-tile);
+  box-shadow: none;
+}
+.gm-pad:active:not(:disabled),
+.gm-choices button:active:not(:disabled),
+.gm-cards button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.gm-meter {
+  gap: 14px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 23px;
+}
+.gm-meter span {
+  flex: 1;
+  background: var(--gm-tile);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gm-meter i {
+  display: block;
+  height: 6px;
+  transform-origin: left;
+  background: var(--mint, #59e4be);
+  transition: transform 0.1s linear;
+}
+.gm-votes {
+  gap: 7px 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.gm-votes > strong {
+  color: var(--accent, #b29aff);
+  font-size: 18px;
+}
+.gm-votes > strong:nth-child(2) {
+  color: var(--mint, #59e4be);
+}
+.gm-votes small {
+  flex-basis: 100%;
+  color: var(--mute);
+}
+.gm-content .gm-reward {
+  color: var(--accent, #b29aff);
+  font-size: 17px;
+  font-weight: 700;
+}
+.gm-board {
+  border-radius: 16px;
+  background: var(--gm-tile);
+  width: 100%;
+  max-height: min(33dvh, 260px);
+  overflow-y: auto;
+  margin-top: 6px;
+  font-size: 15px;
+}
+.gm-board div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  padding: 0 15px;
+  min-height: 46px;
+}
+.gm-board > div + div {
+  border-top: 1px solid var(--line);
+}
+.gm-board i,
+.gm-board svg {
+  width: 18px;
+  flex: none;
+}
+.gm-board .gm-winner {
+  background: var(--gm-tint);
+  color: var(--accent, #b29aff);
+}
+.gm-board .gm-winner svg {
+  color: #f6ca6e;
+}
+.gm-board b {
+  flex: 1;
+}
+.gm-board small {
+  color: var(--mint, #59e4be);
+  margin-left: 6px;
+}
+.gm-board span {
+  color: var(--mute);
+  font-size: 13px;
+}
+.gm-board strong {
+  font-variant-numeric: tabular-nums;
+}
+.gm-board button {
+  color: var(--mute);
+  min-height: 44px;
+  width: 100%;
+  font-size: 14px;
+}
+
+@keyframes gm-in {
+  from {
+    opacity: 0;
+    transform: translateY(-9px) scale(0.99);
+  }
+}
+@keyframes gm-art {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.9);
+  }
+}
+@media (min-width: 550px), (max-height: 680px) {
+  .gm-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .gm-cards > button {
+    font-size: 14px;
+  }
+  .gm-cards > button i {
+    top: 6px;
+    right: 6px;
+  }
+}
+@media (max-height: 680px) {
+  .gm-content {
+    padding: 17px;
+    gap: 7px;
+  }
+  .gm-content > .btn.big {
+    margin-top: 6px;
+  }
+  .gm-picker {
+    gap: 9px;
+  }
+  .gm-alt {
+    margin-bottom: -7px;
+  }
+}
+@media (max-height: 460px) {
+  .gm-content .gm-hero {
+    display: none;
+  }
+  .gm-choices button {
+    min-height: 80px;
+  }
+  .gm-choices .game-art {
+    width: 48px;
+  }
+  .gm-pad {
+    width: 142px;
+    margin: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popup.gm-notice,
+  .gm-content,
+  .gm-dialog,
+  .gm-banner,
+  .gm-hero .game-art,
+  .gm-count {
+    animation: none;
+  }
+  .gm-notice > i,
+  .gm-pad,
+  .gm-cards .game-art,
+  .gm-cards > button,
+  .gm-choices > button {
+    transition: none;
+  }
+}

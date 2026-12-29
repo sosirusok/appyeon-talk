@@ -1,0 +1,8 @@
+# Appyeon Table Talk
+@DOMAIN@ {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:5173 {
+        header_up X-Real-IP {remote_host}
+        header_up -X-Vercel-Forwarded-For
+    }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>압편 테이블톡</title>
+    <script>
+      (function () {
+        var due = false;
+        window.again = function (max) {
+          if (due) return true;
+          try {
+            var old = JSON.parse(sessionStorage.getItem('tt.again') || '[0,0]');
+            var n = Date.now() - old[1] < 60000 ? old[0] : 0;
+            if (n >= max) return false;
+            sessionStorage.setItem('tt.again', JSON.stringify([n + 1, Date.now()]));
+          } catch (e) {
+            return false;
+          }
+          due = true;
+          document.documentElement.className = 'again';
+          setTimeout(function () { location.reload(); }, 300 * Math.pow(2.5, n) * (0.7 + Math.random() * 0.6));
+          return true;
+        };
+        addEventListener('error', function (e) {
+          var t = e.target;
+          if (!t || (t.tagName !== 'SCRIPT' && !(t.tagName === 'LINK' && t.rel === 'stylesheet'))) return;
+          if (!window.again(4)) document.documentElement.className = 'stuck';
+        }, true);
+        var tries = 0;
+        if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingerror', function () {
+          if (++tries > 4) return;
+          setTimeout(function () {
+            var a = document.querySelector('link[rel=stylesheet]');
+            if (!a) return;
+            var b = a.cloneNode();
+            b.onload = function () { a.remove(); };
+            a.after(b);
+          }, 700 * tries * tries);
+        });
+      })();
+    </script>
+    <meta name="description" content="테이블 QR로 입장해 대화하고, 미니게임과 매장 이벤트에 참여해 보세요." />
+    <meta name="theme-color" content="#111116" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="압편 테이블톡" />
+    <meta property="og:description" content="테이블 QR로 입장해 대화하고, 미니게임과 매장 이벤트에 참여해 보세요." />
+    <meta property="og:image" content="%SITE%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="same-origin" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="테이블톡" />
+    <style>
+      html,
+      body {
+        background: #111116;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      /* 초기 로딩 지연 */
+      .late {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 24px;
+        padding: 24px;
+        color: #fff;
+        background: #111116;
+        font: 500 16px/1.6 'Pretendard Variable', sans-serif;
+        text-align: center;
+        word-break: keep-all;
+        visibility: hidden;
+        animation: late 0s var(--after, 7s) forwards;
+      }
+      .stuck .late {
+        visibility: visible;
+      }
+      .again #root {
+        visibility: hidden;
+      }
+      .late svg {
+        display: block;
+        width: 200px;
+        fill: #b29aff;
+      }
+      .late p {
+        margin: 0;
+      }
+      .late b {
+        display: block;
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .late a {
+        padding: 13px 34px;
+        color: #0a0a14;
+        background: #b29aff;
+        border-radius: 16px;
+        font-size: 18px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      @keyframes late {
+        to {
+          visibility: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="late">
+        <img src="/icon.svg" width="80" height="80" alt="">
+        <p><b>아직 여는 중이에요</b>계속 이 화면이면 다시 열어 주세요.</p>
+        <a href="">다시 열기</a>
+      </div>
+    </div>
+    <noscript style="color: #fff; font: 700 18px sans-serif; padding: 24px; display: block">자바스크립트를 켜야 채팅을 쓸 수 있어요.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

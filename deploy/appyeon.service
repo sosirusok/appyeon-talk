@@ -1,0 +1,32 @@
+[Unit]
+Description=Appyeon Table Talk
+After=network.target postgresql.service
+Wants=postgresql.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=appyeon
+Group=appyeon
+WorkingDirectory=/opt/appyeon/current
+EnvironmentFile=/etc/appyeon/app.env
+Environment=NODE_ENV=production
+Environment=TRUST_LOCAL_CADDY=1
+Environment=PORT=5173
+ExecStart=/opt/appyeon/node/bin/node --import tsx server/dev.ts --preview
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
